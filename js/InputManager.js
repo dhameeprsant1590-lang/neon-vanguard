@@ -68,10 +68,23 @@ export class InputManager {
       zone.addEventListener('touchend', resetJoy);
       zone.addEventListener('touchcancel', resetJoy);
       const fireBtn = document.getElementById('btn-fire');
-      fireBtn.addEventListener('touchstart', (e) => { e.preventDefault(); this.isFiring = true; });
-      fireBtn.addEventListener('touchend', (e) => { e.preventDefault(); this.isFiring = false; });
-      document.getElementById('btn-jump').addEventListener('touchstart', (e) => { e.preventDefault(); this.jumpPressed = true; });
-      document.getElementById('btn-dash').addEventListener('touchstart', (e) => { e.preventDefault(); this.dashPressed = true; });
+      const bindAction = (button, onPress, onRelease = () => {}) => {
+        button.addEventListener('touchstart', (e) => {
+          e.preventDefault();
+          button.classList.add('is-pressed');
+          onPress();
+        }, { passive: false });
+        const release = (e) => {
+          e.preventDefault();
+          button.classList.remove('is-pressed');
+          onRelease();
+        };
+        button.addEventListener('touchend', release, { passive: false });
+        button.addEventListener('touchcancel', release, { passive: false });
+      };
+      bindAction(fireBtn, () => { this.isFiring = true; }, () => { this.isFiring = false; });
+      bindAction(document.getElementById('btn-jump'), () => { this.jumpPressed = true; });
+      bindAction(document.getElementById('btn-dash'), () => { this.dashPressed = true; });
     }
   }
 

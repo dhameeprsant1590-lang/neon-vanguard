@@ -15,7 +15,11 @@ export class HudController {
 
     this.levelEl = document.getElementById('hud-level');
     this.xpFillEl = document.getElementById('hud-xp-fill');
+    this.xpTextEl = document.getElementById('hud-xp-text');
     this.creditsEl = document.getElementById('hud-credits');
+    this.hpPanel = this.hpBar.closest('.stat-group');
+    this._lastHp = null;
+    this._lastScore = null;
     this._bannerTimeout = null;
   }
 
@@ -40,6 +44,9 @@ export class HudController {
       const pct = Math.max(0, Math.min(100, (xp / xpToNext) * 100));
       this.xpFillEl.style.width = `${pct}%`;
     }
+    if (this.xpTextEl) {
+      this.xpTextEl.textContent = `${xp} / ${xpToNext} XP`;
+    }
     if (this.creditsEl) {
       this.creditsEl.textContent = `${credits} CR`;
     }
@@ -47,17 +54,31 @@ export class HudController {
 
   update(player, enemies, powerups, wave, score, arenaRadius) {
     const hpPct = (player.hp / player.maxHp) * 100;
+    if (this._lastHp !== null && player.hp < this._lastHp) {
+      this.hpPanel.classList.remove('hp-hit');
+      void this.hpPanel.offsetWidth;
+      this.hpPanel.classList.add('hp-hit');
+    }
+    this._lastHp = player.hp;
     this.hpBar.style.width = `${hpPct}%`;
     this.hpText.textContent = `${Math.ceil(player.hp)} / ${player.maxHp}`;
 
     const dashReadyRatio = 1 - player.dashCooldown / player.dashMaxCooldown;
     this.dashBar.style.width = `${dashReadyRatio * 100}%`;
-    this.dashText.textContent = dashReadyRatio >= 0.99 ? 'READY' : 'RECHARGING';
+    this.dashText.textContent = dashReadyRatio >= 0.99
+      ? '100% READY'
+      : `${Math.floor(dashReadyRatio * 100)}% CHARGING`;
 
     const weaponInfo = GAME_CONFIG.WEAPONS[player.weaponLevel] || GAME_CONFIG.WEAPONS[3];
     this.weaponBadge.textContent = `WEAPON: ${weaponInfo.name}`;
     this.waveText.textContent = `WAVE ${String(wave).padStart(2, '0')}`;
     this.scoreText.textContent = String(score).padStart(6, '0');
+    if (this._lastScore !== null && score !== this._lastScore) {
+      this.scoreText.classList.remove('score-tick');
+      void this.scoreText.offsetWidth;
+      this.scoreText.classList.add('score-tick');
+    }
+    this._lastScore = score;
 
     this._drawRadar(player, enemies, powerups, arenaRadius);
   }

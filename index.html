@@ -19,7 +19,8 @@
   <!-- HUD Overlay -->
   <div id="hud" class="hidden">
     <div class="hud-top">
-      <div class="hud-stats">
+      <div class="hud-stats hud-panel">
+        <div class="hud-ident"><span class="status-light"></span><span>VANGUARD / FIELD LINK</span><span class="link-state">ONLINE</span></div>
         <div class="stat-group">
           <div class="stat-label"><span>HULL INTEGRITY</span><span id="hp-text">100 / 100</span></div>
           <div class="bar-track"><div id="hp-bar" class="bar-fill hp-fill"></div></div>
@@ -31,17 +32,22 @@
         <div class="stat-group">
           <div class="stat-label"><span id="hud-level">LVL 01</span><span id="hud-credits">0 CR</span></div>
           <div class="bar-track"><div id="hud-xp-fill" class="bar-fill" style="width: 0%;"></div></div>
+          <div class="xp-caption" id="hud-xp-text">0 / 100 XP</div>
         </div>
         <div class="weapon-badge" id="weapon-badge">WEAPON: PULSE RIFLE [LVL 1]</div>
       </div>
 
       <div class="hud-center">
+        <div class="hud-center-label">COMBAT TELEMETRY</div>
         <div class="wave-badge" id="wave-text">WAVE 01</div>
         <div class="score-text" id="score-text">000000</div>
+        <div class="score-caption">TOTAL SCORE</div>
       </div>
 
       <div class="radar-container">
+        <div class="radar-label">THREAT SCAN <span>360°</span></div>
         <canvas id="radar-canvas" width="130" height="130"></canvas>
+        <div class="radar-sweep" aria-hidden="true"></div>
       </div>
     </div>
 
@@ -54,17 +60,19 @@
       <div id="joystick-knob"></div>
     </div>
     <div class="mobile-actions">
-      <button class="action-btn btn-jump" id="btn-jump">JUMP</button>
-      <button class="action-btn btn-dash" id="btn-dash">DASH</button>
-      <button class="action-btn btn-fire" id="btn-fire">FIRE</button>
+      <button type="button" class="action-btn btn-jump" id="btn-jump" aria-label="Jump">JUMP</button>
+      <button type="button" class="action-btn btn-dash" id="btn-dash" aria-label="Phase dash">DASH</button>
+      <button type="button" class="action-btn btn-fire" id="btn-fire" aria-label="Fire weapon">FIRE</button>
     </div>
   </div>
 
   <!-- Start / Pause / Game Over Screen -->
   <div id="overlay-screen">
     <div class="panel">
+      <div class="panel-index"><span>NV // 07</span><span>TACTICAL SYSTEMS DIVISION</span></div>
       <div class="subtitle" id="panel-subtitle">TACTICAL ARENA PROTOCOL</div>
       <h1 id="panel-title">NEON VANGUARD</h1>
+      <p class="menu-description">Enter the arena. Survive the escalation.</p>
       <div class="final-stats hidden" id="final-stats">
         FINAL SCORE: <span id="final-score">0</span> &nbsp;|&nbsp; WAVE REACHED: <span id="final-wave">1</span>
       </div>
